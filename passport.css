@@ -1,0 +1,100 @@
+#passport{--ink:#112d4e;--foil:#f3d298;color:var(--ink);background:none;border:0;max-height:100dvh;max-width:none;width:100%;padding:20px 0;overflow:auto}
+#passport::backdrop{background:#030d1cce;backdrop-filter:blur(12px)}
+#passport button{background:none;border:0;color:inherit;padding:0;font:inherit;letter-spacing:inherit;text-align:inherit}
+#passport button:focus-visible{outline:2px solid #cb8d38;outline-offset:2px}
+.pass-stage{width:min(94vw,1120px,183dvh);margin:auto;perspective:2200px;container-type:inline-size}
+.pass-book{position:relative;height:45cqw;transform:translateX(-25%);transition:transform .95s ease;transform-style:preserve-3d}
+.unfold .pass-book{transform:none}
+.pass-leaf,.pass-page,.pass-cover{position:absolute;inset:0;border-radius:1cqw 3cqw 3cqw 1cqw}
+.pass-leaf,.pass-profile{left:50%}
+.pass-leaf{transform-origin:left;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.4,.05,.25,1);z-index:2}
+.unfold .pass-leaf{transform:rotateY(-180deg)}
+.pass-cover,.pass-map{backface-visibility:hidden}
+#passport .pass-cover{width:100%;background:linear-gradient(90deg,#030e22,transparent 3%,#0004 4%,transparent 6%),radial-gradient(ellipse at 25% 0,#234469,transparent 70%),#0b203d;box-shadow:inset 0 0 0 1px #849abd77,0 5px #071629,0 22px 55px #0008;color:var(--foil);display:flex;align-items:center;justify-content:center;gap:1.6cqw;font:1.4cqw Georgia,serif;letter-spacing:.36em;flex-direction:column;text-shadow:0 1px #000}
+.pass-cover:before{content:"";position:absolute;inset:1.7cqw 1.7cqw 1.7cqw 3cqw;border:1px solid #dfbd7b88;outline:1px solid #dfbd7b44;outline-offset:4px;border-radius:1.7cqw}
+.pass-cover svg{width:44%;filter:drop-shadow(0 1px 1px #0008)}
+.pass-cover strong{font:2.65cqw Georgia;letter-spacing:.14em}
+.pass-cover i{font:italic 2cqw Georgia;letter-spacing:.04em}
+.pass-page{padding:3cqw 3.4cqw;font:1.22cqw/1.25 system-ui;color:var(--ink);overflow:hidden;background:repeating-radial-gradient(ellipse at 112% -15%,transparent 0 8px,#83b7c01a 9px,transparent 10px),linear-gradient(115deg,#fff6eb,#fffdfa 45%,#edf7fa);box-shadow:inset 1.3cqw 0 2cqw -1cqw #493f3466,0 0 0 .65cqw #0b213c,0 12px 30px #0005}
+.pass-map{transform:rotateY(180deg);border-radius:3cqw 1cqw 1cqw 3cqw;box-shadow:inset -1.3cqw 0 2cqw -1cqw #493f3466,0 0 0 .65cqw #0b213c;display:flex;flex-direction:column}
+.pass-head,.pass-data,#pass-stats,.pass-caption,.pass-controls,#pass-flags{display:flex;align-items:center;justify-content:space-between}
+.pass-head{font-weight:600;letter-spacing:.13em;font-size:1.6cqw}
+#passport #pass-air{color:#ae7934;font-size:2.7cqw;line-height:1;transform:rotate(-18deg)}
+.pass-id{display:grid;grid-template-columns:34% 1fr;gap:2cqw;margin:1.8cqw 0}
+#pass-portrait{overflow:hidden;mix-blend-mode:multiply}
+#pass-portrait img{width:100%;display:block;transform:scale(1.08);filter:grayscale(1) contrast(1.35)}
+.pass-fields{display:grid;align-content:space-between;padding:.5cqw 0}
+.pass-page b{display:block;font-size:1.42cqw;color:#151d27;margin-top:.3cqw;font-weight:500}
+#pass-name b{font:600 2.5cqw/1.05 system-ui}
+#pass-stats{font-size:1.1cqw}
+#passport #pass-stats button{text-align:center;flex:1}
+#pass-stats button+button{border-left:1px solid #a4b4c6}
+#pass-stats b{font:3.8cqw/1.05 Georgia;margin-bottom:.5cqw}
+#pass-bounds{display:grid;grid-template:repeat(2,auto)/repeat(3,1fr);grid-auto-flow:column;gap:1.15cqw}
+#pass-bounds b{text-transform:uppercase;font-size:1.3cqw}
+.pass-code{font:1.38cqw/1.45 monospace;letter-spacing:.16em;border-top:1px solid #122c4b40;margin-top:1.45cqw;padding-top:1.1cqw;white-space:nowrap}
+#passport button:hover,#passport button:hover b,#passport button[aria-pressed=true]{color:#ae531f}
+#passport .pass-cover:hover{color:#ffdfa1}
+.pass-controls{justify-content:center;gap:24px;color:#eee6d5;margin:24px auto 0;font-size:14px}
+#passport .pass-controls button{padding:8px}
+#passport .pass-controls button:hover{color:var(--foil)}
+#pass-flags{justify-content:center}
+#passport #pass-flags button{position:relative;background:white;box-shadow:0 2px 6px #0002;border-radius:50%;font-size:2.3cqw;text-align:center;width:3.55cqw;height:3.55cqw;margin:0 -.09cqw}
+#pass-flags button:is(:hover,[aria-pressed=true]){outline:2px solid #b2813a;z-index:1;transform:translateY(-3px)}
+#pass-world{position:relative;height:22cqw;margin:1cqw -1.5cqw;overflow:hidden;flex:none}
+#pass-world canvas{width:100%;height:100%}
+#passport #pass-pins button{position:absolute;transform:translate(-50%,-50%);width:1.1cqw;height:1.1cqw;background:#cb3526;border:1px solid #fff9;border-radius:50%;box-shadow:0 0 0 1px #902411}
+#passport #pass-pins button:is(:hover,:focus-visible){z-index:3;background:#123255;outline:3px solid #d19b58}
+.pass-caption{padding:.6cqw 0;border-block:1px solid #1c365a30}
+#pass-reset{text-decoration:underline}
+#pass-list{overflow:auto;display:grid;grid-template-columns:repeat(3,1fr);align-content:start;gap:.4cqw;padding:.6cqw}
+#passport #pass-list button{font-size:1.22cqw;padding:.35cqw 0}
+#pass-card{position:absolute;inset:0;margin:auto;width:min(380px,90vw);height:fit-content;max-height:90%;overflow:auto;padding:22px;background:#fffcf4;box-shadow:0 0 0 150vmax #061422ac;border-radius:16px;z-index:6}
+#pass-card img{width:100%;max-height:170px;object-fit:cover}
+#pass-card h2{margin:0 0 14px;font:28px Georgia}
+#pass-card p{font-size:14px}
+#passport #pass-card button{display:block;padding:10px 0;border-bottom:1px solid #19325430}
+#passport #pass-card button:first-child{float:right;padding:0 5px;font-size:22px}
+#pass-card small{display:block;font-size:11px}
+@media(min-width:761px){#pass-switch{display:none}}
+@media(max-width:760px){
+ .pass-stage{width:min(184vw,172dvh);margin-left:50%;transform:translateX(-50%)}
+ .pass-book,.unfold .pass-book.profile-side{transform:translateX(-25%)}
+ .unfold .pass-book{transform:translateX(25%)}
+ #passport{overflow-x:clip}
+ header{flex-wrap:wrap;gap:4px}nav{gap:9px}
+ #passport #pass-list button{font-size:max(11px,1.22cqw)}
+}
+@media(prefers-reduced-motion:reduce){.pass-leaf,.pass-book{transition:none}}
+#passport #pass-portrait{position:relative;height:17.9cqw}
+#pass-portrait img{position:absolute;top:0;left:0;transform:scale(1.18);transform-origin:50% 7%}
+.pass-code{margin-top:2.2cqw}
+.pass-id{margin:2.2cqw 0}
+@media(max-width:760px){
+ .pass-stage{clip-path:inset(-10% 24.5% -10% 24.5% round 3cqw)}
+ .pass-stage:has(.pass-book.profile-side){clip-path:inset(-10% 24.5% -10% 25%)}
+ .unfold .pass-stage:not(:has(.profile-side)){clip-path:inset(-10% 25% -10% 24.5%)}
+}
+#passport:focus{outline:none}
+#passport #pass-card .pass-back{font-size:13px;margin-bottom:8px}
+#passport #pass-list button{min-height:24px}
+#pass-list{scrollbar-width:thin;scrollbar-color:#bbc3c9 transparent}
+.pass-cover,.pass-page{isolation:isolate}
+#passport .zh{font:normal .78em/1.3 system-ui;opacity:.76;letter-spacing:0;margin-left:.45em;white-space:nowrap}
+#pass-stats .zh{display:block;margin:.2em auto 0}
+.stamp-sheet,.album .pass-page>:not(.stamp-sheet){display:none!important}
+.album .pass-page>.stamp-sheet{display:block!important}
+.stamp-sheet h2{font:2.25cqw Georgia;letter-spacing:.12em;margin:0 0 1cqw}
+.stamp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1cqw}
+#passport .stamp-grid button{color:var(--ink-color);opacity:.76;transition:opacity .2s,scale .2s}
+#passport .stamp-grid button:is(:hover,[aria-pressed=true]){opacity:1;scale:1.05}
+.stamp-grid svg{width:100%;height:16.4cqw;display:block}
+.stamp-detail img{width:100%;height:22cqw;object-fit:cover;border-radius:.5cqw}
+.stamp-credit{display:flex;gap:1em;font-size:1cqw;margin:.4cqw 0 1cqw}
+.stamp-actions{display:flex;justify-content:space-between;border-top:1px solid #112d4e42;margin-top:1.4cqw;padding-top:1cqw;font-size:1.5cqw}
+@media(max-width:760px){
+ #passport.unfold .pass-controls{font-size:min(3.4vw,14px);gap:2vw}
+ #passport.unfold .pass-controls button{padding:7px 3px}
+ #passport .pass-controls .zh{display:block;margin:3px auto;text-align:center}
+}
+.pass-id{margin:1.75cqw 0}.pass-code{margin-top:1.7cqw}

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BETWEEN PLACES · 行走之间</title>
+<link rel="stylesheet" href="globe.css">
+<link rel="stylesheet" href="passport.css">
+</head>
+<body>
+<main class="atlas">
+  <header><a href="https://shengxing-between.albertweis.chatgpt.site/">← 返回个人主页</a><nav><button id="open-places">足迹</button><button id="history" aria-pressed="false" aria-controls="timeline" hidden>时间轴</button><button id="fly" aria-pressed="false">飞行</button><button id="open-passport">护照</button><button data-section="游记">游记</button><button data-section="票根">票根</button></nav></header>
+  <section class="intro" aria-labelledby="title">
+    <h1 id="title">BETWEEN<br> PLACES</h1>
+    <p class="subtitle">行走之间</p>
+    <button id="explore" type="button">探索足迹</button> <button class="read" data-section="游记">浏览游记</button>
+  </section>
+  <section class="globe" id="globe" aria-label="旅行足迹地球">
+    <div id="labels"></div>
+    <p id="map-message" hidden>当前设备无法显示 3D 地球，仍可从全部地点查看旅行记录。</p>
+    <div class="zoom" id="zoom"><button id="zoom-in" aria-label="放大">+</button><button id="zoom-out" aria-label="缩小">−</button><button id="reset" aria-label="复位">↺</button></div>
+  </section>
+  <section id="timeline" aria-label="旅行时间轴" hidden>
+    <div class="time-top">
+      <output id="time-year" for="years"></output>
+      <div class="time-copy"><strong id="time-stop"></strong><small id="time-note"></small></div>
+      <select id="journeys" aria-label="选择旅行"></select>
+      <button id="time-close" aria-label="退出时间轴">×</button>
+    </div>
+    <div class="time-track">
+      <input type="range" id="years" min="2012" max="2026" value="2026" aria-label="截至年份">
+      <div id="ticks"></div>
+    </div>
+    <div class="time-actions">
+      <button id="time-all">从头回放</button>
+      <button id="time-prev" aria-label="上一站">‹</button>
+      <button id="time-play">播放</button>
+      <button id="time-next" aria-label="下一站">›</button>
+      <span>连线为行程顺序示意</span>
+    </div>
+  </section>
+  <aside id="log" hidden>
+    <button id="exit-log" aria-label="退出飞行足迹">×</button>
+    <small>FLIGHT LOG</small><h2>飞行足迹</h2>
+    <select id="year" aria-label="飞行年份"></select>
+    <div id="stats"></div>
+    <p>机场间大圆距离 · 双向合计次数</p>
+    <div id="routes"></div>
+    <a href="https://ourairports.com/data/">机场坐标 · OurAirports</a>
+  </aside>
+  <aside id="details" aria-label="到访详情" aria-live="polite" hidden></aside>
+  <dialog id="places">
+    <div class="dialog-head"><h2>全部地点</h2><form method="dialog"><button aria-label="关闭">×</button></form></div>
+    <label for="region">国家或地区</label>
+    <select id="region"></select>
+    <div id="place-list"></div>
+  </dialog>
+<dialog id="archive">
+  <div class="dialog-head"><h2 id="section-name"></h2><form method="dialog"><button aria-label="关闭">×</button></form></div>
+  <div id="entries"></div>
+</dialog>
+<small class="credit"><a href="https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9">Esri World Imagery</a> · <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+</main>
+<dialog id="passport" lang="en" aria-label="Albert Wei’s city passport">
+  <div class="pass-stage">
+    <div class="pass-book">
+      <section class="pass-page pass-profile" inert>
+        <div class="pass-head"><span>CITY PASSPORT<span class="zh" lang="zh">城市护照</span></span><span>CHINA<span class="zh" lang="zh">中国</span></span><button id="pass-air" aria-label="View flight log">✈</button></div>
+        <div class="pass-id">
+          <button id="pass-portrait" aria-label="Traveler profile"><img loading="lazy" src="passport-portrait.png" alt="Albert Wei, charcoal sketch"></button>
+          <div class="pass-fields">
+            <div class="pass-data"><div>Type<span class="zh" lang="zh">类型</span><b>CP</b></div><div>Country<span class="zh" lang="zh">国家</span><b>CHN</b></div><button id="pass-log">Travel log<span class="zh" lang="zh">行程</span><b></b></button></div>
+            <button id="pass-name">Name<span class="zh" lang="zh">姓名</span><b>Albert Wei</b></button>
+            <div id="pass-stats"></div>
+          </div>
+        </div>
+        <div id="pass-bounds"><button id="pass-home">Home base<span class="zh" lang="zh">常驻地</span><b>Chengdu</b></button><div>Authority<span class="zh" lang="zh">签发方</span><b>City Passport</b></div></div>
+        <div class="pass-code">BETWEEN PLACES &lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt; TRAVEL LOG<br>CITY PASSPORT &lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt; ALBERT WEI</div>
+      </section>
+      <div class="pass-leaf">
+        <button class="pass-cover" aria-label="Open passport">
+          <span>BETWEEN PLACES</span>
+          <svg viewBox="0 0 220 208" fill="none" stroke="currentColor" aria-hidden="true">
+            <defs><clipPath id="crest"><circle cx="110" cy="100" r="82"/></clipPath></defs>
+            <circle cx="110" cy="100" r="90"/><circle cx="110" cy="100" r="86" stroke-dasharray="1 4"/>
+            <g clip-path="url(#crest)"><circle cx="110" cy="100" r="81"/><ellipse cx="110" cy="100" rx="52" ry="82"/><ellipse cx="110" cy="100" rx="20" ry="82"/>
+            <path d="M20 47 Q110 91 200 47M20 74Q110 106 200 74M20 105H200"/>
+            <path fill="#102744" d="M10 147L56 97L71 108L100 70L130 109L150 91L210 154V200H10Z"/>
+            <path d="M68 140L100 70L94 105L102 96L128 141L103 120L84 141L90 119ZM32 129L56 97L49 119L62 111L68 121M124 119L150 91L144 111L156 106L185 140M28 147Q65 135 110 147T199 147M28 153Q65 141 110 153T199 153M28 159Q65 147 110 159T199 159M28 165Q65 153 110 165T199 165"/>
+            </g><path stroke-width="1.6" d="M21 134C-23 173 58 163 146 93Q175 70 191 46"/>
+            <path fill="currentColor" d="M199 25L195 43L206 55L203 58L192 51L185 63L187 70L178 65L181 62L185 48L172 45L173 42L188 41Z"/>
+          </svg>
+          <strong>CITY PASSPORT</strong><i>Albert Wei</i>
+        </button>
+        <section class="pass-page pass-map" inert>
+          <div id="pass-flags" aria-label="Countries and regions"></div>
+          <div id="pass-world"><canvas aria-hidden="true"></canvas><div id="pass-pins"></div></div>
+          <div class="pass-caption"><button id="pass-reset">World map<span class="zh" lang="zh">世界地图</span></button><span id="pass-area"></span></div>
+          <div id="pass-list"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <div class="pass-controls"><button id="pass-fold">Open passport →</button><button id="pass-switch" hidden>Profile →</button><button id="pass-stamps" hidden>Stamps</button><button id="pass-exit">Exit ×</button></div>
+  <section id="pass-card" hidden></section>
+</dialog>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/earth-texture.js"></script>
+<script src="flights.js"></script>
+<script src="travel.js"></script>
+<script src="terrain.js"></script>
+
+<script src="flight-log.js"></script>
+<script src="timeline.js"></script>
+<script src="globe.js"></script>
+<script src="vendor/world.js"></script>
+<script src="stamps.js"></script>
+<script src="passport.js"></script>
+</body>
+</html>
