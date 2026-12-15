@@ -154,8 +154,6 @@ for (const trigger of document.querySelectorAll("[data-section]")) {
       add(entries, "small", "日本 · 大阪　2025.01.15");
       add(entries, "h3", "重新认识一座城市");
       add(entries, "p", "冬日的暖阳、梅田的街道、中之岛的夜晚。");
-      const link = add(entries, "a", "去《声行之间》读日记摘录 ↗");
-      link.href = "https://shengxing-between.albertweis.chatgpt.site/#journal";
       const locate = add(entries, "button", "在地球上查看大阪");
       locate.onclick = () => {
         get("archive").close();
