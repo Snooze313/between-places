@@ -152,3 +152,8 @@ header a,header button,.credit a{pointer-events:auto}
 #entries .journal-link,#details .journal-link{display:block;background:linear-gradient(90deg,#071a2edb,#071a2e33),url(journal/4571.jpg) center 72%/cover;color:white;padding:32px 16px;border-radius:10px;margin:15px 0;text-decoration:none}
 .stamp-actions a{color:inherit}
 #entries .vvo-link,#details .vvo-link{background:linear-gradient(90deg,#081d37ec,#081d3722),url(journal/vvo/26.jpg) center 61%/cover}
+.journey-nav{position:relative;pointer-events:auto}
+#journey-menu{position:absolute;top:100%;left:50%;transform:translateX(-50%);padding:5px;background:#081729fa;border:1px solid #ffd07866;border-radius:9px;box-shadow:0 10px 30px #0006}
+#journey-menu button{white-space:nowrap;padding:.75em 1em;width:100%;text-align:left}
+#journey-menu button:hover{background:#ffffff0d}
+.journey-nav:has([aria-pressed=true]) #journey-toggle,#journey-toggle[aria-expanded=true]{color:var(--gold)}

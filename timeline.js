@@ -234,8 +234,8 @@ function initTimeline({earth,moveTo,home,draw,track,camera,point}) {
     toggle.setAttribute("aria-pressed","true");
     overview(+slider.max);
   };
-  get("time-close").onclick=()=>{close();toggle.focus();};
-  for(const button of document.querySelectorAll("header button:not(#history),#reset"))button.addEventListener("click",close,true);
+  get("time-close").onclick=()=>{close();get("journey-toggle").focus();};
+  for(const button of document.querySelectorAll("header button:not(#history):not(#journey-toggle),#reset"))button.addEventListener("click",close,true);
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&state.open)close();});
   for(const type of ["pointerdown","wheel"])root.addEventListener(type,()=>{if(timer || raf)pause();});
   return state;

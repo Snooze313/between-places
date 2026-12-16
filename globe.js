@@ -78,8 +78,8 @@ function selectPlace(place, center = false) {
     (visits.length?"到访 "+visits.length+" 次":"") +
     (visits.length<place.dates.length?(visits.length?" · ":"")+"其他行程 "+(place.dates.length-visits.length)+" 条":"");
   if (place.dates.length) add(details,"h3",title);
-  if (place.city==="沈阳") add(details,"p","含机场返程。往返日期仅标明航班起止。");
-  if (place.city==="成都") add(details,"p","下方可展开全部相关航班。");
+  if (place.city==="沈阳") add(details,"p","含机场返程，日期按行程记录。");
+  if (place.city==="成都") add(details,"p","下方可查看 2023 年起的相关航班。");
   for (const date of place.dates) {
     const trip = trips.find(item => item.stops.includes(place.city) &&
       item.months.split(" ").some(month => date.startsWith(month)));
@@ -447,3 +447,20 @@ function vladivostokLink(parent){
   link.href="journal/vladivostok.html";
 }
 if(location.hash==="#vladivostok")selectPlace(records.find(p=>p.city==="海参崴"),true);
+
+const journeyToggle=get("journey-toggle"), journeyMenu=get("journey-menu");
+function setJourneyMenu(open){
+  journeyMenu.hidden=!open;
+  journeyToggle.setAttribute("aria-expanded",String(open));
+}
+journeyToggle.onclick=()=>setJourneyMenu(journeyMenu.hidden);
+journeyMenu.onclick=()=>{setJourneyMenu(false);journeyToggle.focus()};
+document.addEventListener("click",e=>{
+  if(!journeyToggle.parentElement.contains(e.target))setJourneyMenu(false);
+});
+journeyToggle.parentElement.addEventListener("focusout",e=>{
+  if(e.relatedTarget&&!journeyToggle.parentElement.contains(e.relatedTarget))setJourneyMenu(false);
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&!journeyMenu.hidden){setJourneyMenu(false);journeyToggle.focus()}
+});
