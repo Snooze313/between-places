@@ -9,7 +9,8 @@ const records = [
  ["日本", "奈良", 34.685, 135.805, "2024.07.27"],
  ["日本", "东京", 35.676, 139.65, "2024.07.28–07.30", "2017.07.09 离境"],
  ["日本", "神户", 34.69, 135.195, "2025.01.20"],
- ["日本", "札幌", 43.061, 141.354, "2025.01.20–01.25"],
+ ["日本", "札幌", 43.061, 141.354, "2025.01.24–01.25", "2025.01.20–01.23"],
+ ["日本", "小樽", 43.191, 140.994, "2025.01.23–01.24 住一晚"],
  ["日本", "名古屋", 35.181, 136.906, "2025.01.25–01.28"],
  ["越南", "河内", 21.028, 105.854, "2026.01.20–01.22"],
  ["越南", "岘港", 16.054, 108.202, "2026.01.23–01.26（航班表列 01.22）"],
@@ -81,7 +82,7 @@ const englishPlaces = {
  新加坡城:["Singapore","Singapore"], 大阪:["Osaka","Osaka Prefecture, Japan"],
  京都:["Kyoto","Kyoto Prefecture, Japan"], 奈良:["Nara","Nara Prefecture, Japan"],
  东京:["Tokyo","Japan"], 神户:["Kobe","Hyogo Prefecture, Japan"],
- 札幌:["Sapporo","Hokkaido, Japan"], 名古屋:["Nagoya","Aichi Prefecture, Japan"],
+ 小樽:["Otaru","Hokkaido, Japan"], 札幌:["Sapporo","Hokkaido, Japan"], 名古屋:["Nagoya","Aichi Prefecture, Japan"],
  河内:["Hanoi","Vietnam"], 岘港:["Da Nang","Vietnam"], 胡志明市:["Ho Chi Minh City","Vietnam"],
  海参崴:["Vladivostok","Primorsky Krai, Russia"], 釜山:["Busan","South Korea"],
  首尔:["Seoul","South Korea"], 新义州:["Sinuiju","North Pyongan, North Korea"],
@@ -95,7 +96,7 @@ const regionFlags = {
 const overseasAreas = {
  曼谷:"", 芭提雅:"春武里府", 槟城:"槟城州", 吉隆坡:"吉隆坡联邦直辖区", 新加坡城:"",
  大阪:"大阪府", 京都:"京都府", 奈良:"奈良县", 东京:"东京都",
- 神户:"兵库县", 札幌:"北海道", 名古屋:"爱知县",
+ 神户:"兵库县", 札幌:"北海道", 小樽:"北海道", 名古屋:"爱知县",
  河内:"中央直辖市", 岘港:"中央直辖市", 胡志明市:"中央直辖市",
  海参崴:"滨海边疆区", 釜山:"釜山广域市", 首尔:"首尔特别市",
  新义州:"平安北道", 迪拜:"迪拜酋长国", 阿布扎比:"阿布扎比酋长国"
@@ -120,7 +121,7 @@ const trips=[
  {months:"2023.09 2023.10",title:"北京 · 2023 年秋",stops:["成都","北京","成都"]},
  {months:"2024.06",title:"吉隆坡 · 2024 年 6 月",stops:["成都","吉隆坡","成都"]},
  {months:"2024.07 2024.08",title:"东南亚与日本 · 2024 年 7–8 月",stops:["成都","曼谷","芭提雅","曼谷","槟城","吉隆坡","新加坡城","吉隆坡","大阪","京都","奈良","大阪","东京","大阪","沈阳","丹东","沈阳","成都"]},
- {months:"2025.01",title:"日本 · 2025 年 1 月",stops:["成都","广州","大阪","京都","神户","札幌","名古屋","北京","成都"]},
+ {months:"2025.01",title:"日本 · 2025 年 1 月",stopNotes:{6:"1 月 23 日 · 小樽住一晚",7:"1 月 24 日 · 回到札幌"},stops:["成都","广州","大阪","京都","神户","札幌","小樽","札幌","名古屋","北京","成都"]},
  {months:"2025.03",title:"北京 · 2025 年 3 月",stops:["成都","北京","成都"]},
  {months:"2025.08",start:"2025.08.13",title:"东北 · 2025 年 8 月",stops:["长春","延边","本溪","丹东","沈阳"]},
  {months:"2025.10",start:"2025.10.15",title:"上海 · 2025 年 10 月",stops:["成都","上海","成都"]},
@@ -261,6 +262,19 @@ const cityProfiles = {
       "license": "CC0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
       "source": "https://commons.wikimedia.org/wiki/File:20190901_Kobe_harbor-1.jpg"
+    }
+  },
+  "小樽": {
+    "name": "Otaru",
+    "location": "北海道 · 港口城市",
+    "intro": "小樽运河沿岸，一边是石砌的老仓库，一边是临水的步道。冬天，雪落在屋顶和河岸上，水面映着一排仓库的轮廓。",
+    "photo": {
+      "src": "cities/otaru.jpg",
+      "alt": "小樽运河雪景",
+      "author": "Rogerchang1133",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:小樽運河-雪景.jpg"
     }
   },
   "札幌": {

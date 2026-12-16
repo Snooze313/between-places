@@ -175,7 +175,7 @@ function initTimeline({earth,moveTo,home,draw,track,camera,point}) {
     state.shown=new Set(sequence.slice(0,i+1).map(s=>s.place));
     connect(event,step);
     get("time-stop").textContent=place.city+(event.stops.length>1?"　"+(step+1)+" / "+event.stops.length:"");
-    get("time-note").textContent=event.id===undefined?event.date+" · "+event.title:event.title;
+    get("time-note").textContent=event.id===undefined?event.date+" · "+event.title:(trips[event.id].stopNotes?.[step] ?? event.title);
     get("time-prev").disabled=i===0;
     get("time-next").disabled=i===sequence.length-1;
     moveTo(place.position,event.legs[step || 1]?.zoom || 2.1);

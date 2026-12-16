@@ -1,0 +1,58 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f9f7f1;color:#1c3541;font:clamp(17px,1.45vw,20px)/2 "Songti SC",STSong,serif}
+a,button{color:inherit;text-decoration:none}
+button{background:none;border:0;padding:0}
+button,summary{cursor:pointer}
+.bar,nav,small,figcaption,summary,footer,dialog{font:13px/1.6 system-ui;letter-spacing:.09em}
+header{height:89svh;min-height:425px;color:white;display:flex;flex-direction:column;justify-content:space-between;padding:4vh 6vw 8vh;background:linear-gradient(#09223761,transparent 35%,#041521b8),url(26.jpg) 65% 55%/cover}
+.bar,footer,dialog div{display:flex;justify-content:space-between;align-items:center}
+h1,h2{font-weight:500;line-height:1.35;letter-spacing:.055em}
+h1{font-size:clamp(31px,6vw,88px);margin:14px 0}
+h2{font-size:clamp(26px,3vw,44px);margin:12px 0 45px}
+nav{display:flex;justify-content:center;gap:4vw;position:sticky;top:0;background:#f9f7f1fa;border-bottom:1px solid #1c35412b;z-index:2;font-variant-numeric:tabular-nums}
+nav a{padding:17px 0;border-bottom:2px solid transparent}
+nav a.active,a:hover{color:#b84c24;border-color:currentColor}
+section,details,footer{width:min(86%,660px);margin:auto;padding:80px 0;border-bottom:1px solid #28465030}
+section,#recital{scroll-margin-top:50px}
+section small{color:#9b4929}
+p{margin:1.1em 0}
+blockquote{text-align:center;font:italic 42px Georgia;margin:65px 0}
+blockquote small{display:block;margin-top:14px}
+[data-pics]{position:relative;width:min(94vw,1000px);left:50%;transform:translateX(-50%);margin:50px 0;display:flex;gap:10px;align-items:flex-start}
+img,video{display:block;width:100%}
+video{aspect-ratio:9/16;background:black}
+summary{text-align:center}
+dialog{border:0;background:#08141cf7;color:white;width:100%;height:100dvh;max-width:none;max-height:none;padding:0}
+dialog::backdrop{background:#07131b}
+dialog img{height:calc(100dvh - 150px);object-fit:contain;margin-top:60px}
+dialog span{text-align:center;font-size:12px}dialog button{white-space:nowrap;padding:16px;color:white}
+dialog div{max-width:560px;margin:auto}
+#close{position:absolute;top:0;right:10px;font-size:26px}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:650px){
+header{background-position:73% center;padding-bottom:6vh}
+h1{font-size:9vw}
+section,details,footer{padding:48px 0}
+nav{gap:0;justify-content:space-evenly;font-size:12px}
+small,.bar,figcaption{font-size:11px}
+[data-pics]{gap:5px;margin:38px 0}
+}
+@media(max-width:650px){.film{width:min(82vw,44svh)}}
+figure{margin:0}
+[data-pics] figure{flex:var(--weight);min-width:0}
+[data-pics] figure:only-child{flex:1}
+[data-pics] button{width:100%;display:block;cursor:zoom-in}
+figcaption{text-align:center;font-size:13px;color:#546875;letter-spacing:.04em;margin:10px 0 0}
+.photo-note{text-align:center;margin:-24px auto 40px;font-size:16px}
+[data-pics="30"],[data-pics="33"]{max-width:420px}
+.call,.reply{font-size:1.4em;font-weight:600;letter-spacing:.06em}
+.reply{text-align:right;color:#a44727}
+.clip{width:min(100%,38svh);margin:34px auto}
+.ending{text-align:center;margin:70px auto 10px;font-size:26px;letter-spacing:.3em}
+.pending section{padding:42px 0 0}
+.pending [data-pics]{margin-top:20px}
+@media(max-width:650px){
+ [data-pics]:has(figure:nth-child(3)){flex-wrap:wrap;row-gap:20px}
+ [data-pics]:has(figure:nth-child(3)) figure:first-child{flex-basis:100%}
+ figcaption{font-size:12px}
+}

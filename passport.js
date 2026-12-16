@@ -68,7 +68,7 @@
     const regionLine=add(card,"p",regions[p.region]+" · "+p.position[0].toFixed(2)+"° N  "+p.position[1].toFixed(2)+"° E");
     zh(regionLine,p.region);
     for(const date of p.dates){
-      const label=[["中转","Transit"],["经停","Stopover"],["返程","Return"],["返回","Return"],["出发","Departure"],["长住","Extended stay"]].find(([key])=>date.includes(key));
+      const label=[["中转","Transit"],["经停","Stopover"],["返程","Return"],["返回","Return"],["出发","Departure"],["长住","Extended stay"],["住一晚","1 night"]].find(([key])=>date.includes(key));
       const row=add(card,"p",date.split(" ")[0].split("（")[0]+(label?" · "+label[1]:""));
       if(label)zh(row,label[0]);
     }

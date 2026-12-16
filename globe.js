@@ -71,6 +71,7 @@ function selectPlace(place, center = false) {
   }
   if (profile) add(details, "p", profile.intro, "city-intro");
   if(place.city==="丹东") journalLink(details);
+  if(["珲春","海参崴"].includes(place.city)) vladivostokLink(details);
   const visits = place.dates.filter(date => !/中转|出发|返回|机场返程|经停/.test(date));
   const title = place.city==="成都" ? "出行记录" : place.city==="沈阳" ?
     "到访与途经 · "+place.dates.length+" 条" :
@@ -150,6 +151,7 @@ for (const trigger of document.querySelectorAll("[data-section]")) {
     const entries = get("entries");
     entries.replaceChildren();
     if (section === "游记") {
+      vladivostokLink(entries);
       journalLink(entries);
       add(entries, "small", "日本 · 大阪　2025.01.15");
       add(entries, "h3", "重新认识一座城市");
@@ -439,3 +441,9 @@ function journalLink(parent){
   return link;
 }
 if(location.hash==="#dandong")selectPlace(records.find(p=>p.city==="丹东"),true);
+
+function vladivostokLink(parent){
+  const link=add(parent,"a","海参崴 · 去远东，看一看海　↗","journal-link vvo-link");
+  link.href="journal/vladivostok.html";
+}
+if(location.hash==="#vladivostok")selectPlace(records.find(p=>p.city==="海参崴"),true);

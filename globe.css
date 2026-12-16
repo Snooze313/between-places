@@ -151,3 +151,4 @@ header a,header button,.credit a{pointer-events:auto}
 .time-marker.waypoint{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 4px #ffc76555,0 0 14px #ffb34b}
 #entries .journal-link,#details .journal-link{display:block;background:linear-gradient(90deg,#071a2edb,#071a2e33),url(journal/4571.jpg) center 72%/cover;color:white;padding:32px 16px;border-radius:10px;margin:15px 0;text-decoration:none}
 .stamp-actions a{color:inherit}
+#entries .vvo-link,#details .vvo-link{background:linear-gradient(90deg,#081d37ec,#081d3722),url(journal/vvo/26.jpg) center 61%/cover}
