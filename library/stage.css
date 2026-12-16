@@ -84,3 +84,6 @@
 #collection [data-country="Japan"]{--tone:#302052}
 #collection .volume[data-slot="0"]:focus-visible{outline-offset:6px}
 @media(max-aspect-ratio: 1/2){.book-heading{top:24dvh}}
+@view-transition{navigation:auto}
+#collection.opening{pointer-events:none}
+.opening .binding{transform-origin:left center}

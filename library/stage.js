@@ -4,6 +4,44 @@
   const rack=find(".rack"), dots=find(".pages");
   const count=bookCovers.length;
   let current=1, start, dragged=false;
+  let opening = false;
+  async function openVolume(book,cover){
+    if (opening) return;
+    const url="library.html#"+cover.id;
+    if (reducedMotion.matches) return location.assign(url);
+    opening=true;
+    stage.classList.add("opening");
+    // Finish the lift and any carousel movement before measuring the cover.
+    const pending=[...rack.getAnimations(),...book.getAnimations(),...stage.getAnimations()]
+      .filter(a=>a.playState==="running" && (a.animationName==="lift" || a.animationName==="appear" || a.transitionProperty==="transform"));
+    if(pending.length)await Promise.allSettled(pending.map(a=>a.finished));
+    if(!opening || !stage.open || books[current]!==book)return;
+    const bounds=book.getBoundingClientRect();
+    const inset=[bounds.top,innerWidth-bounds.right,innerHeight-bounds.bottom,bounds.left]
+      .map(value=>Math.round(value)+"px").join(" ");
+    try {
+      sessionStorage.setItem("book-turn",JSON.stringify({id:cover.id,inset,time:Date.now()}));
+    } catch {}
+    if ("onpageswap" in window && "onpagereveal" in window && CSS.supports("view-transition-name: cover")){
+      book.querySelector(".binding").style.viewTransitionName="book-front";
+      location.assign(url);
+    } else {
+      const flip=book.querySelector(".binding").animate([
+        {transform:"perspective(1400px) rotateY(0)"},
+        {transform:"perspective(1400px) rotateY(-88deg)",opacity:0}
+      ],{duration:440,easing:"ease-in",fill:"forwards"});
+      flip.onfinish=()=>location.assign(url);
+    }
+  }
+  function resetOpening(){
+    if(!opening)return;
+    opening=false;
+    stage.classList.remove("opening");
+    const front=find('[data-slot="0"] .binding');
+    front.style.viewTransitionName="";
+    front.getAnimations().forEach(a=>a.cancel());
+  }
+  window.addEventListener("pageshow",resetOpening);
   const books=bookCovers.map((cover,i)=>{
     const book=document.createElement("button");
     book.className="volume";
@@ -12,7 +50,7 @@
       <span>${cover.cn}</span>${cover.native===cover.cn?"":'<bdi>'+cover.native+'</bdi>'}</span></span>`;
     book.onclick=()=>{
       if(dragged)return;
-      if(i===current)location.assign("library.html#"+cover.id);
+      if(i===current)openVolume(book,cover);
       else select(i);
     };
     const dot=document.createElement("button");
@@ -23,6 +61,7 @@
     return book;
   });
   function select(i){
+    if(opening)return;
     current=(i+count)%count;
     const cover=bookCovers[current];
     history.replaceState(null,"","#library/"+cover.id);
@@ -50,6 +89,7 @@
       const index=bookCovers.findIndex(v=>v.id===id);
       select(index<0?1:index);
     }else if(stage.open){
+      resetOpening();
       stage.close();
       document.body.classList.remove("reading");
       window.dispatchEvent(new CustomEvent("library-view",{detail:false}));

@@ -1,0 +1,31 @@
+@view-transition{navigation:auto}
+html{background:#020914}
+.enter-book .hero>div,.enter-book .cities{animation:read-in .5s .12s both}
+.enter-book .cities{animation-delay:.23s}
+.turning .hero>div{animation-delay:.32s}
+.turning .cities{animation-delay:.52s}
+@keyframes read-in{from{opacity:0;transform:translateY(16px)}}
+.turning::view-transition-group(book-front){z-index:2;animation:none}
+.turning::view-transition-old(book-front){
+  transform-origin:left center;
+  animation:turn-cover .82s cubic-bezier(.42,0,.22,1) both;
+}
+.turning::view-transition-old(root){animation:dim-shelf .94s both;mix-blend-mode:normal}
+.turning::view-transition-new(root){
+  animation:open-page .98s cubic-bezier(.35,0,.18,1) both;
+  mix-blend-mode:normal;
+}
+@keyframes turn-cover{
+  0%{transform:perspective(155vw) rotateY(0)}
+  20%{transform:perspective(155vw) translateX(-2%) scale(1.04) rotateY(-9deg)}
+  76%{opacity:1}
+  100%{transform:perspective(155vw) translateX(-30%) scale(1.13) rotateY(-104deg);opacity:0;filter:brightness(.4)}
+}
+@keyframes dim-shelf{0%{opacity:1}100%{opacity:0}}
+@keyframes open-page{
+  0%,22%{clip-path:inset(var(--book-inset) round 8px);filter:brightness(.42)}
+  100%{clip-path:inset(0 round 0);filter:brightness(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  .enter-book .hero>div,.enter-book .cities{animation:none}
+}
