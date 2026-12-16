@@ -13,7 +13,7 @@ function initFlights({earth,point,camera,renderer,scene,moveTo,draw,home,canvas}
   plane.setAttribute("aria-hidden","true");
   const airport = code => point(airports[code].slice(1));
   const duration = mins => Math.floor(mins/60)+"小时"+mins%60+"分";
-  add(year,"option","2023 年起 · 全部").value="";
+  add(year,"option","2023 年起").value="";
   for(const value of [...new Set(flights.map(f=>f.month.slice(0,4)))].sort().reverse()) add(year,"option",value);
 
   function stop() {

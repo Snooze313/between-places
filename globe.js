@@ -256,7 +256,7 @@ function startGlobe() {
   const scheduleTerrain = regionalImagery(earth,camera,draw,root);
   const intro = document.querySelector(".intro");
   function draw() {
-    if (camera.view && root.clientWidth <= 800) {
+    if (camera.view && root.clientWidth <= 800 && (root.clientHeight > 500 || root.clientHeight >= root.clientWidth)) {
       // Keep the selected marker in the open space above the mobile card.
       const {fullWidth:w, fullHeight:h, offsetY} = camera.view;
       const y = selected && !details.hidden ? Math.round(h * .26) : timeline?.open ? .12*h : -.095*h;
@@ -305,7 +305,7 @@ function startGlobe() {
     const width = root.clientWidth, height = root.clientHeight;
     if (!width || !height) return;
     renderer.setSize(width, height);
-    const narrow = width <= 800;
+    const narrow = width <= 800 && (height > 500 || height >= width);
     const scale = narrow ? Math.min(.59, width/height) : .95;
     camera.fov = T.MathUtils.radToDeg(2*Math.atan(Math.tan(radians(17.5))/scale));
     camera.setViewOffset(width,height,narrow ? 0 : -.065*width,
@@ -433,6 +433,9 @@ try {
   console.warn("3D globe unavailable", error);
   get("map-message").hidden = false;
   get("zoom").hidden = true;
+  get("journey-toggle").hidden=true;
+  get("pass-air").hidden=true;
+  get("pass-log").disabled=true;
 }
 
 function journalLink(parent){

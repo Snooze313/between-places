@@ -84,7 +84,7 @@
     img.src="passport-portrait.png";img.alt="Albert Wei";img.style.cssText="max-height:34vh;object-fit:contain";
     zh(add(card,"p","Host & storyteller · Chengdu, China"),"主持人 · 成都");
     zh(add(card,"p","Sichuan Normal University"),"四川师范大学");
-    zh(button(card,"Explore travel history →",()=>get("pass-log").click()),"查看行程");
+    if(!get("pass-log").disabled)zh(button(card,"Explore travel history →",()=>get("pass-log").click()),"查看行程");
   }
   get("pass-name").onclick=get("pass-portrait").onclick=bio;
   get("pass-home").onclick=()=>locate(places.find(p=>p.city==="成都"));

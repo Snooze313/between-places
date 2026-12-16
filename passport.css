@@ -98,3 +98,13 @@
  #passport .pass-controls .zh{display:block;margin:3px auto;text-align:center}
 }
 .pass-id{margin:1.75cqw 0}.pass-code{margin-top:1.7cqw}
+
+/* Keep the controls inside the visible page in landscape. */
+@media(max-height:560px){
+ #passport{padding:10px 0}
+ #passport .pass-controls{margin-top:11px}
+ #passport .pass-stage{width:min(94vw,calc((100dvh - 88px) / .45))}
+}
+@media(max-height:560px) and (max-width:760px){
+ #passport .pass-stage{width:min(184vw,calc((100dvh - 94px) / .45))}
+}
