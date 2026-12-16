@@ -71,7 +71,7 @@
       const rows=[];
       for(;;){
         const query=new URLSearchParams({select:"trip,nickname,body,created_at",visibility:"eq.public",order:"created_at.desc,id.desc",limit:200,offset:rows.length});
-        const response=await fetch(endpoint+"?"+query,{headers,cache:"no-store"});
+        const response=await fetch(endpoint+"?"+query,{headers,cache:"no-store",signal:AbortSignal.timeout(8000)});
         if(!response.ok)throw Error();
         const batch=await response.json();
         if(request!==version)return;
@@ -200,7 +200,7 @@
     status.textContent="正在封装信件…";
     let saved=false;
     try{
-      const response=await fetch(endpoint,{method:"POST",headers:{...headers,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(data)});
+      const response=await fetch(endpoint,{method:"POST",signal:AbortSignal.timeout(12000),headers:{...headers,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(data)});
       if(!response.ok)throw Error();
       saved=true;
       status.textContent="信已封好。";

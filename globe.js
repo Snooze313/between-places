@@ -176,7 +176,7 @@ function startGlobe() {
   const geometry = new T.SphereGeometry(1, 256, 160);
   const surface = new T.MeshStandardMaterial({color:0x5578a0, roughness:.94});
   earth.add(new T.Mesh(geometry, surface));
-  new T.TextureLoader().load(earthTexture, texture => {
+  new T.TextureLoader().load("vendor/earthTexture.jpg", texture => {
     texture.colorSpace = T.SRGBColorSpace;
     texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
     surface.color.set(0xffffff);
@@ -199,7 +199,7 @@ function startGlobe() {
   }));
   clouds.scale.setScalar(1.005);
   earth.add(clouds);
-  new T.TextureLoader().load(cloudTexture, texture => {
+  new T.TextureLoader().load("vendor/cloudTexture.jpg", texture => {
     clouds.material.alphaMap = texture;
     clouds.material.needsUpdate = true;
     draw();
@@ -502,7 +502,7 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Escape"&&!journeyMenu.hidden){setJourneyMenu(false);journeyToggle.focus()}
 });
 
-window.addEventListener("load", () => {
+window.addEventListener("DOMContentLoaded", () => {
   const target = {"#places":"#open-places","#journeys":"#journey-toggle","#tickets":'[data-section="票根"]',"#bottle":"#open-bottle"}[location.hash];
   if (target) {
     window.history.replaceState(null,"",location.pathname+location.search);
