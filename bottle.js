@@ -6,18 +6,25 @@
   option("general","不指定旅程 · 写给之昊");
   for(const trip of [...trips].reverse())option(trip.months.split(" ")[0],trip.title);
   const headers={apikey:publicKey};
+  const notice=document.createElement("p");
+  notice.setAttribute("role","status");
+  list.after(notice);
   let generation=0,offset=0;
   async function load(append=false){
     const batch=++generation;
     more.hidden=true;
+    notice.textContent="正在打捞…";
     if(!append){list.replaceChildren();offset=0}
     if(!endpoint){list.textContent="留言服务尚未连接。";return}
     const query=new URLSearchParams({select:"nickname,body,created_at",visibility:"eq.public",trip:"eq."+select.value,order:"created_at.desc",limit:"11",offset:String(offset)});
     try{
-      const r=await fetch(endpoint+"?"+query,{headers,cache:"no-store"});
+      const read=()=>fetch(endpoint+"?"+query,{headers,cache:"no-store"});
+      const r=await read().catch(()=>read());
       if(!r.ok)throw Error();
       const rows=await r.json();
       if(batch!==generation)return;
+      notice.textContent="";
+      more.textContent="再捞几封";
       for(const row of rows.slice(0,10)){
         const note=add(list,"article","");
         add(note,"strong",row.nickname);
@@ -28,7 +35,7 @@
       if(!offset)list.textContent="这里还没有公开留言。";
       more.hidden=rows.length<=10;
     }catch{
-      if(batch===generation){status.textContent="公开留言暂时无法加载。";more.hidden=false;more.textContent="重新加载"}
+      if(batch===generation){notice.textContent="公开留言暂时无法加载。";more.hidden=false;more.textContent="重新加载"}
     }
   }
   get("open-bottle").onclick=()=>{
