@@ -1,0 +1,72 @@
+*{box-sizing:border-box}
+body{margin:0;background:#020914;color:white;font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;--edge:clamp(20px,4.6vw,90px)}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover{color:#e9cb98}
+main{outline:none}
+header,nav,.stories,.card div{display:flex;align-items:center;gap:24px}
+header{position:absolute;z-index:2;top:0;width:100%;padding:24px var(--edge);justify-content:space-between;text-shadow:0 1px 6px #000}
+.brand{font-size:21px;letter-spacing:-1px;font-weight:700}
+nav{font-size:15px;color:#ddd}
+[aria-current]{color:#fff;font-weight:700;border-bottom:2px solid}
+.shelf,.cities,.notes,details{margin:0 var(--edge)}
+.shelf{padding-top:128px}
+small{font-size:11px;letter-spacing:.23em;color:#d9c39d;font-weight:600}
+h1{margin:8px 0 24px;font-size:clamp(34px,4vw,60px);line-height:1.12}
+.stories{flex-wrap:wrap;color:#cad6e7;gap:10px 36px}
+.books,.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px 1.6vw}
+.books{margin:44px 0;gap:4vw 3vw}
+.book{position:relative;aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate;padding:9% 7% 10% 11%;background:#101929;border-radius:3px 10px 10px 3px;box-shadow:0 14px 26px #000a,0 3px #ada79c,0 6px #263142;overflow:hidden;transition:transform .3s}
+img{display:block;object-fit:cover;width:100%;height:100%}
+.book img,.hero img,.book:after,.hero:after{position:absolute;inset:0;z-index:-2}
+.book:after,.hero:after{content:"";z-index:-1}
+.book:after{background:linear-gradient(90deg,#0009,transparent 3%,#0007 5%,#ffffff29 6%,transparent 8%),linear-gradient(#0009,transparent 34%,#010813ee)}
+.book small{color:white}
+.book strong,.hero strong{display:block;letter-spacing:-.055em;line-height:1.04}
+.book strong{font-size:clamp(24px,2.7vw,60px);margin-bottom:10px}
+.book span{font-size:clamp(12px,1vw,18px)}
+.hero{position:relative;isolation:isolate;height:max(490px,42vw);display:flex;align-items:center;padding:68px var(--edge) 24px}
+.hero:after{background:linear-gradient(#020914ad,transparent 22%,transparent 68%,#020914),linear-gradient(90deg,#020914ec,#0209148c 27%,transparent 63%)}
+.hero h1{font-size:clamp(54px,7.9vw,155px);margin:36px 0 18px;max-width:13ch}
+.hero span{display:block;margin-top:18px;font-size:clamp(18px,2vw,42px);font-weight:500}
+.hero p,.hero a{font-size:clamp(14px,1.2vw,20px)}
+aside{position:absolute;bottom:6%;right:var(--edge);left:var(--edge);text-align:right;text-shadow:0 1px 4px black}
+aside a{font-size:12px!important}
+h2{font-size:clamp(22px,2vw,36px);margin:20px 0}
+.card{min-width:0}
+.card img{aspect-ratio:1.95;height:auto;border-radius:12px;transition:filter .25s}
+.card div{padding:14px 0;gap:10px;flex-wrap:wrap}
+.card span,details{color:#a9b6c8;font-size:14px}
+.card i{margin-left:auto;font-style:normal}
+.card em{color:#dec499;font-style:normal}
+.single{grid-column:1/-1;border-block:1px solid #ffffff26;padding:14px 0}
+.single div{column-gap:30px}
+.notes{max-width:720px;font-size:18px;line-height:1.9}
+.notes a{color:#dec499}
+details{margin-block:64px;padding-top:20px;border-top:1px solid #ffffff21;overflow-wrap:anywhere}
+summary{cursor:pointer}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.book:hover{transform:translateY(-8px)}.card:hover img{filter:brightness(1.15)}}
+@media(max-width:960px){
+.books{grid-template-columns:repeat(3,1fr)}
+.grid{grid-template-columns:repeat(2,1fr);gap:18px}
+nav{gap:14px}
+}
+@media(max-width:680px){
+header{align-items:start;flex-direction:column;gap:10px;padding-top:15px}
+nav{width:100%;justify-content:space-between;gap:4px;font-size:14px}
+nav a{padding:5px 0}
+.books{grid-template-columns:repeat(2,1fr);gap:28px 16px;margin-top:26px}
+.book{aspect-ratio:2/3}
+.book strong{font-size:5vw}
+.book span,small{font-size:10px}
+.hero{height:max(470px,60svh);padding-top:105px}
+.hero:after{background:linear-gradient(#020914dd,transparent 32%,#02091477 55%,#020914)}
+.hero h1{font-size:12vw;margin-top:60px;text-shadow:0 2px 10px #000}
+.hero div{max-width:100%;text-shadow:0 1px 5px black}
+aside a{font-size:10px!important}
+.grid{grid-template-columns:1fr}
+.card div{padding-block:10px}
+.single div{column-gap:12px}
+.single span{font-size:12px}
+.stories{font-size:14px}
+}
+aside a:last-child{white-space:nowrap}

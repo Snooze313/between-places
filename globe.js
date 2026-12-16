@@ -97,7 +97,7 @@ function selectPlace(place, center = false) {
     });
     if (place.city === "大阪" && date.startsWith("2025.01")) {
       const journal = add(row, "button", "读《重新认识一座城市》");
-      journal.onclick = () => document.querySelector('[data-section="游记"]').click();
+      journal.onclick = () => location.assign("library.html#Japan/大阪");
     }
   }
   if (place.segments.length) {
@@ -147,28 +147,16 @@ get("explore").onclick = () => {
 for (const trigger of document.querySelectorAll("[data-section]")) {
   trigger.onclick = () => {
     const section = trigger.dataset.section;
+    if (section === "游记") return location.assign("library.html");
     get("section-name").textContent = section;
     const entries = get("entries");
     entries.replaceChildren();
-    if (section === "游记") {
-      vladivostokLink(entries);
-      journalLink(entries);
-      add(entries, "small", "日本 · 大阪　2025.01.15");
-      add(entries, "h3", "重新认识一座城市");
-      add(entries, "p", "冬日的暖阳、梅田的街道、中之岛的夜晚。");
-      const locate = add(entries, "button", "在地球上查看大阪");
-      locate.onclick = () => {
-        get("archive").close();
-        get("explore").click();
-      };
-    } else {
-      add(entries, "p", "暂未收录飞机票和景区门票扫描件。");
-      const browse = add(entries, "button", "按地点查看到访记录");
-      browse.onclick = () => {
-        get("archive").close();
-        showPlaces();
-      };
-    }
+    add(entries, "p", "暂未收录飞机票和景区门票扫描件。");
+    const browse = add(entries, "button", "按地点查看到访记录");
+    browse.onclick = () => {
+      get("archive").close();
+      showPlaces();
+    };
     get("archive").showModal();
   };
 }
@@ -467,3 +455,12 @@ journeyToggle.parentElement.addEventListener("focusout",e=>{
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"&&!journeyMenu.hidden){setJourneyMenu(false);journeyToggle.focus()}
 });
+
+window.addEventListener("load", () => {
+  const target = {"#places":"#open-places","#journeys":"#journey-toggle","#tickets":'[data-section="票根"]',"#bottle":"#open-bottle"}[location.hash];
+  if (target) {
+    window.history.replaceState(null,"",location.pathname+location.search);
+    document.querySelector(target).click();
+  }
+});
+if(location.hash==="#osaka")get("explore").click();
