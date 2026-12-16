@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 680" preserveAspectRatio="none">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#021125"/><stop offset=".55" stop-color="#124365"/><stop offset=".64" stop-color="#ad9491"/><stop offset=".645" stop-color="#153e56"/><stop offset=".82" stop-color="#075671"/><stop offset="1" stop-color="#01172d"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ffebad" stop-opacity=".73"/><stop offset="1" stop-color="#ffd6a3" stop-opacity="0"/></radialGradient>
+<pattern id="star" width="127" height="109" patternUnits="userSpaceOnUse"><path stroke="#fff5d1" stroke-linecap="round" d="M14 7h.6M112 56h.5M42 74h.1M78 21h.1M77 104h.2" opacity=".73"/><circle cx="22" cy="39" r="1.2" fill="#f2ffff"/></pattern>
+<filter id="waves" x="0" y="0" width="100%" height="100%"><feTurbulence baseFrequency=".011 .26" numOctaves="3" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="114" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h440v680H0z"/>
+<path fill="url(#star)" d="M0 0h440v375H0z"/>
+<path fill="#142f44" d="M0 403 53 412 87 425 120 419 204 434 290 419 352 410 380 415 440 391V441H0Z"/>
+<g filter="url(#waves)">
+<path fill="#ffe4ae" opacity=".75" d="M87 415h16l16 142H70Z"/>
+<path fill="#48d7da" opacity=".54" d="M132 492h173l-24 101H159Z"/>
+<path stroke="#bdfaff" opacity=".65" stroke-width="4" d="M0 475h440M0 499h440M0 541h440M0 572h440M0 608h440M0 670h440"/>
+</g>
+</svg>

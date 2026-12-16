@@ -1,0 +1,67 @@
+#bottle{color-scheme:light;--ink:#183346;--line:#193e522c;width:min(880px,94vw);height:min(660px,93dvh);max-height:none;padding:0;border:0;border-radius:23px;background:#f8f3e8;color:var(--ink);box-shadow:0 28px 110px #000a;overflow:hidden}
+#bottle[open]{display:grid;grid-template-columns:43% 1fr;animation:surface .53s cubic-bezier(.2,.7,.2,1)}
+#bottle::backdrop{background:#010c1ecc;backdrop-filter:blur(10px);animation:veil .45s}
+#bottle button{color:inherit;border:0;background:none}
+#bottle button:focus-visible{outline:2px solid #c67727}
+#bottle #bottle-close{position:absolute;z-index:4;right:13px;top:12px;width:36px;height:36px;border-radius:50%;background:#193e520d;font:24px/1 Arial;padding:0}
+.bottle-scene{background:#061e32 url(sea.svg) center/100% 100%;position:relative;overflow:hidden;text-align:center;color:#fff4d9;padding-top:min(7dvh,54px)}
+.bottle-scene small{font:12px Georgia;letter-spacing:.24em;color:#f5dca5}
+#bottle-title{font:500 clamp(32px,5dvh,42px) "Songti SC",serif;margin:14px 0;letter-spacing:.13em}
+.bottle-scene p{font:15px/1.8 "Songti SC",serif;color:#e1eaf3;margin:0}
+#vessel{position:absolute;height:42%;left:53%;top:36%;transform:translateX(-50%) rotate(23deg);filter:drop-shadow(4px 18px 15px #00192999);animation:drift 5s ease-in-out infinite}
+.ripple{position:absolute;top:74%;left:9%;width:64%;height:6%;border-radius:50%;background:linear-gradient(transparent,#54deda33);border-bottom:2px solid #b2fff5b0;box-shadow:0 6px 14px #45fbef44;animation:ring 5s ease-in-out infinite}
+.station{padding:40px 44px 26px;min-width:0;overflow:auto;overscroll-behavior:contain;background:radial-gradient(#90582109 .8px,transparent 1px) 0 0/4px 4px,linear-gradient(118deg,#fffdf5,#f3ecdd);box-shadow:inset 10px 0 20px #7e5a3210}
+.letter-tabs{display:flex;gap:26px;border-bottom:1px solid var(--line);margin-bottom:23px}
+#bottle .letter-tabs button{font:600 20px "Songti SC",serif;opacity:.58;padding:0 0 14px;border-radius:0}
+#bottle .letter-tabs [aria-pressed=true]{opacity:1;box-shadow:0 2px #b45636}
+.station label,.station legend{color:#496070;font-size:14px}
+.station label:not([hidden]){display:block}
+#bottle select,#bottle input:not([type=radio]),#bottle textarea{display:block;width:100%;margin:4px 0 16px;padding:7px 0 9px;border:none;border-radius:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:16px system-ui;outline-offset:1px;outline-color:#a75c39}
+#bottle textarea{line-height:30px;padding:0;border:0;resize:vertical;background:repeating-linear-gradient(transparent 0 29px,var(--line) 29px 30px)}
+#bottle fieldset{border:0;margin:0 0 12px;padding:0}
+#bottle legend{padding:0 0 6px}
+#bottle fieldset label{display:inline-flex;align-items:center;min-height:32px;margin-right:12px;color:var(--ink)}
+#bottle input[type=radio]{accent-color:#a54a30;margin:0 6px 0 0}
+#bottle #bottle-send{background:linear-gradient(120deg,#184a59,#0a283c);color:#fff2d7;width:100%;border-radius:28px;padding:14px;font-size:16px;box-shadow:0 5px 12px #193e5221}
+#bottle #bottle-send:hover{filter:brightness(1.2)}
+#bottle :disabled{opacity:.58}
+#bottle-status,.station article span,.station section>p{font-size:13px;color:#725339;margin-top:10px}
+.station article{border-bottom:1px dashed #a88863;padding:14px 0;overflow-wrap:anywhere}
+.station article p{white-space:pre-wrap;font:17px/1.75 "Songti SC",serif;margin:8px 0}
+#bottle-more{margin-top:12px;text-decoration:underline}
+#bottle-form,#mail{animation:unfold .4s ease-out}
+#labels .sea-pin{position:absolute;width:40px;height:45px;transform:translate(-50%,-50%);pointer-events:auto;z-index:3;border:none;padding:0;background:none;touch-action:manipulation}
+.sea-pin img{height:34px;transform:rotate(22deg);filter:drop-shadow(0 0 4px #60fffb) drop-shadow(0 2px 2px #000);animation:bob 3.6s ease-in-out infinite}
+.sea-pin:hover img,.sea-pin:focus-visible img{scale:1.3}
+.sea-pin span{position:absolute;top:0;right:0;min-width:16px;line-height:16px;border-radius:12px;background:#ffe7ae;color:#122334;font-size:11px}
+.flying-bottle{position:fixed;pointer-events:none;z-index:999;transform-origin:center}
+.sea-notice{position:fixed;bottom:9%;left:50%;transform:translateX(-50%);z-index:12;border-radius:24px;background:#071b2cf2;padding:12px 22px;color:#ffe9c0;width:max-content;max-width:94vw;text-align:center;pointer-events:none}
+@keyframes surface{from{opacity:0;transform:translateY(40px) scale(.92)}}
+@keyframes veil{from{opacity:0}}
+@keyframes unfold{from{opacity:0;transform:translateY(10px)}}
+@keyframes drift{50%{transform:translate(-50%,-4%) rotate(17deg)}}
+@keyframes bob{50%{transform:translateY(-4px) rotate(11deg)}}
+@keyframes ring{50%{transform:scaleX(1.16);opacity:.56}}
+@media(max-width:720px){
+ #bottle[open]{display:block;overflow-y:auto;height:fit-content;max-height:94dvh;border-radius:18px}
+ .bottle-scene{height:clamp(134px,23dvh,196px);text-align:left;padding:24px 0 0 22px;background-image:linear-gradient(90deg,#001632d9,transparent 75%),url(sea.svg);background-size:100% 118%;background-position:center bottom}
+ .bottle-scene small{font-size:9px;letter-spacing:.15em}
+ #bottle-title{font-size:26px;margin:6px 0}
+ .bottle-scene p{font:12px/1.55 system-ui;color:white;text-shadow:0 1px 4px #000}
+ #vessel{height:77%;top:8%;left:75%}
+ .ripple{width:36%;left:51%;top:80%}
+ #bottle #bottle-close{background:#00193080;color:white;right:6px;top:6px}
+ .station{padding:20px 22px 24px;overflow:visible}
+ .letter-tabs{margin-bottom:14px}
+ #bottle .letter-tabs button{font-size:18px;padding-bottom:9px}
+ #bottle textarea{height:90px}
+ #bottle select,#bottle input:not([type=radio]),#bottle textarea{margin-bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){#bottle[open],#bottle::backdrop,#bottle *,#labels .sea-pin img{animation:none}}
+
+.bottle-scene::before{content:"";position:absolute;left:22%;top:45%;width:min(15%,8dvh);aspect-ratio:1;border-radius:50%;background:#ffefbd;box-shadow:0 0 30px #fff4bb80,0 0 82px #ffd68baa;transform:translate(-50%,-50%)}
+#bottle #all-trips{font-size:14px;color:#8d422b;padding:0 0 10px;text-decoration:underline}
+#bottle .sealing{position:fixed;pointer-events:none;z-index:6;width:74px;height:48px;background:repeating-linear-gradient(#ffefd2 0 8px,#d1b68a 8px 9px);border:1px solid #bd915a;border-radius:3px;box-shadow:0 5px 15px #1227354d}
+.sealing::after{content:"";position:absolute;left:40%;top:35%;width:15px;height:15px;border-radius:50%;background:radial-gradient(at 30% 25%,#ec754b,#98241a);box-shadow:0 1px 3px #47140588}
+@media(max-width:720px){.bottle-scene::before{left:55%;top:40%;width:8%}}
+@media(max-height:540px) and (min-width:721px){.bottle-scene p,.bottle-scene::before{display:none}.bottle-scene{padding-top:14px}}

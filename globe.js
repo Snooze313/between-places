@@ -6,7 +6,7 @@ const dialog = get("places");
 const regionSelect = get("region");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const regions = ["全部", ...new Set(records.map(place => place.region))];
-let selected, timeline;
+let selected, timeline, bottleTarget;
 let focusGlobe = () => {};
 let repaint = () => {};
 
@@ -294,7 +294,8 @@ function startGlobe() {
     });
     const occupied = [];
     const flying = document.body.classList.contains("flying");
-    const priority = timeline?.current || selected;
+    const priority = timeline?.current || selected || bottleTarget;
+    const pins = [];
     const packed = priority ? [priority, ...records.filter(place => place !== priority)] : records;
     for (const place of packed) {
       projected.copy(place.vector).applyQuaternion(earth.quaternion);
@@ -307,12 +308,30 @@ function startGlobe() {
       place.button.disabled = flying;
       place.button.hidden = !visible;
       place.button.style.display = visible ? "" : "none";
+      if(place.pin){
+        place.pin.hidden=true;
+        if(visible && !flying && !timeline?.open) pins.push({place,x,y});
+      }
       if (!visible) continue;
       const overlap = occupied.some(other=>box.l<other.r&&box.r>other.l&&box.t<other.b&&box.b>other.t);
       place.button.textContent = overlap && !place.base && place !== priority ? "" : place.city;
       if (!overlap || place === selected) occupied.push(box);
       place.button.style.left = x + "px";
       place.button.style.top = y + "px";
+    }
+    // Reserve city labels first, then try nearby berths in screen space.
+    const blocked=reserved.concat(occupied);
+    for(const {place,x,y} of pins){
+      for(const [dx,dy] of [[0,-35],[-30,0],[0,46],[36,-32],[-36,-32],[-36,34],[38,40]]){
+        const cx=x+dx, cy=y+dy;
+        if(cx<20||cy<23||cx>width-20||cy>height-23)continue;
+        const area={l:cx-20,r:cx+20,t:cy-23,b:cy+23};
+        if(blocked.some(b=>area.l<b.r&&area.r>b.l&&area.t<b.b&&area.b>b.t))continue;
+        Object.assign(place.pin.style,{left:cx+"px",top:cy+"px"});
+        place.pin.hidden=false;
+        blocked.push(area);
+        break;
+      }
     }
   }
 

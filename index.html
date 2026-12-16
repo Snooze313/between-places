@@ -5,9 +5,10 @@
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BETWEEN PLACES · 行走之间</title>
-<link rel="stylesheet" href="globe.css">
+<link rel="stylesheet" href="globe.css?v=tide1">
 <link rel="stylesheet" href="passport.css">
 <link rel="stylesheet" href="library/stage.css?v=3">
+<link rel="stylesheet" href="tide/shore.css">
 </head>
 <body>
 <main class="atlas">
@@ -114,28 +115,40 @@
 
 <script src="flight-log.js"></script>
 <script src="timeline.js"></script>
-<script src="globe.js?v=library2"></script>
+<script src="globe.js?v=tide1"></script>
 <script src="vendor/world.js"></script>
 <script src="stamps.js"></script>
 <script src="passport.js"></script>
 <dialog id="bottle" aria-labelledby="bottle-title">
-  <div class="bottle-top"><small>MESSAGE IN A BOTTLE</small><button type="button" aria-label="关闭漂流瓶" id="bottle-close">×</button></div>
-  <h2 id="bottle-title">漂流瓶</h2>
-  <p>如果我们曾一起走过一段路，你还记得哪一刻？</p>
-  <label>写给哪段旅程<select id="bottle-trip"></select></label>
-  <form id="bottle-form">
-    <label>昵称<input name="nickname" required maxlength="24" placeholder="怎么称呼你？" autocomplete="off"></label>
-    <label>留言<textarea name="body" required maxlength="600" rows="4" placeholder="写下你记得的故事，或跟我打个招呼…" ></textarea></label>
-    <fieldset><legend>谁能看到这封信？</legend>
-      <label><input type="radio" name="visibility" value="private" checked>仅之昊可见</label>
-      <label><input type="radio" name="visibility" value="public">所有人可见</label>
-    </fieldset>
-    <button id="bottle-send" disabled>投出漂流瓶</button>
+  <button type="button" aria-label="关闭漂流瓶" id="bottle-close">×</button>
+  <div class="bottle-scene">
+    <small>MESSAGE IN A BOTTLE</small>
+    <h2 id="bottle-title">漂流瓶</h2>
+    <p>如果我们曾一起走过一段路，<br>你还记得哪一刻？</p>
+    <img src="tide/bottle.svg" id="vessel" alt="">
+    <div class="ripple"></div>
+  </div>
+  <div class="station">
+    <div class="letter-tabs">
+      <button id="write-tab" aria-pressed="true">写一封信</button>
+      <button id="read-tab" aria-pressed="false">打捞来信</button>
+    </div>
+    <label id="trip-label">旅程<select id="bottle-trip"></select></label>
+    <form id="bottle-form">
+      <label>昵称<input name="nickname" required maxlength="24" placeholder="怎么称呼你？" autocomplete="off"></label>
+      <label>留言<textarea name="body" required maxlength="600" rows="4" placeholder="写下你记得的故事，或跟我打个招呼…"></textarea></label>
+      <fieldset><legend>谁能看到这封信？</legend>
+        <label><input type="radio" name="visibility" value="private" checked>仅之昊可见</label>
+        <label><input type="radio" name="visibility" value="public">公开到地球</label>
+      </fieldset>
+      <label id="stamp-label" hidden>城市邮戳<select id="postmark"></select></label>
+      <button id="bottle-send" disabled>封好，投向大海　↗</button>
+    </form>
     <div role="status" id="bottle-status"></div>
-  </form>
-  <section><h3>漂来的公开留言</h3><div id="bottle-list" aria-live="polite"></div><button id="bottle-more" hidden>再捞几封</button></section>
+    <section id="mail" hidden><h3>公开来信</h3><button id="all-trips" hidden>按旅程查看来信</button><div id="bottle-list" aria-live="polite"></div><button id="bottle-more" hidden>再捞几封</button></section>
+  </div>
 </dialog>
-<script src="bottle.js"></script>
+<script src="bottle.js?v=tide1"></script>
 <dialog id="collection" aria-labelledby="collection-title">
   <div class="book-nav"><button class="home" aria-label="返回地球">Between Places</button>
     <div><button data-go="open-places">足迹</button><button data-go="journey-toggle">行程</button><button data-go="open-passport">护照</button><button aria-current="page">游记</button><button data-go="open-bottle">漂流瓶</button></div>

@@ -157,33 +157,13 @@ header a,header button,.credit a{pointer-events:auto}
 #journey-menu button{white-space:nowrap;padding:.75em 1em;width:100%;text-align:left}
 #journey-menu button:hover{background:#ffffff0d}
 .journey-nav:has([aria-pressed=true]) #journey-toggle,#journey-toggle[aria-expanded=true]{color:var(--gold)}
-#bottle{width:min(490px,94vw);padding:24px 28px;border-radius:18px;background:radial-gradient(ellipse at 0 0,#173f53,transparent 55%),#09192b;border:1px solid #accfda59}
-.bottle-top{display:flex;align-items:center;justify-content:space-between;color:var(--gold);letter-spacing:.18em;font:14px Georgia}
-#bottle-close{font-size:26px;padding:0 6px;border:0;background:none}
-#bottle h2{font:30px "Songti SC",serif;letter-spacing:.12em;margin:4px 0}
-#bottle p,#bottle-status,#bottle-list{color:#c3d4de;font-size:14px;line-height:1.65;margin:8px 0}
-#bottle label,#bottle legend{font-size:14px}
-#bottle select,#bottle input:not([type=radio]),#bottle textarea{display:block;width:100%;background:#04122488;color:var(--cream);font:16px system-ui;border:1px solid #aac1d550;border-radius:8px;margin:6px 0 12px;padding:10px;resize:vertical}
-#bottle fieldset{padding:0;margin:0 0 16px;border:0}
-#bottle legend{margin-bottom:6px}
-#bottle input[type=radio]{accent-color:var(--gold);margin:0 6px 0 0}
-#bottle fieldset label{display:inline-flex;align-items:center;margin-right:14px;min-height:32px}
-#bottle-send{background:var(--gold);color:#112334;width:100%;border-radius:24px}
-#bottle-send:disabled{opacity:.55;cursor:wait}
-#bottle section{border-top:1px solid #aac1d530;margin-top:18px}
-#bottle h3{font:19px "Songti SC",serif}
-#bottle article{overflow-wrap:anywhere;border-left:2px solid #ffd07877;padding-left:12px;margin-bottom:16px}
-#bottle article strong{color:var(--gold)}
-#bottle article p{white-space:pre-wrap}
-@media(max-width:420px){#bottle{padding:16px}nav{gap:clamp(5px,2.2vw,9px)}}
+@media(max-width:420px){nav{gap:clamp(5px,2.2vw,9px)}}
 
 /* Preserve room for controls on touch screens and short landscape windows. */
 dialog{overscroll-behavior:contain;max-height:85dvh}
 #details,#log{overscroll-behavior:contain}
 #details .close-detail,#exit-log{float:right;position:sticky;top:0;right:auto;z-index:2;min-width:32px;min-height:32px;background:#0b1b30}
-#bottle .bottle-top,.dialog-head{position:sticky;top:-1px;z-index:1;background:inherit}
-#bottle .bottle-top{background:#102c3d;padding:3px 8px;border-radius:6px}
-#bottle-close{width:36px;height:36px}
+.dialog-head{position:sticky;top:-1px;z-index:1;background:inherit}
 #journey-menu button{display:block}
 #journey-menu button[hidden]{display:none}
 #journey-menu{max-height:65dvh;overflow:auto}
