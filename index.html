@@ -7,6 +7,7 @@
 <title>BETWEEN PLACES · 行走之间</title>
 <link rel="stylesheet" href="globe.css">
 <link rel="stylesheet" href="passport.css">
+<link rel="stylesheet" href="library/stage.css">
 </head>
 <body>
 <main class="atlas">
@@ -113,7 +114,7 @@
 
 <script src="flight-log.js"></script>
 <script src="timeline.js"></script>
-<script src="globe.js?v=library1"></script>
+<script src="globe.js?v=library2"></script>
 <script src="vendor/world.js"></script>
 <script src="stamps.js"></script>
 <script src="passport.js"></script>
@@ -135,5 +136,18 @@
   <section><h3>漂来的公开留言</h3><div id="bottle-list" aria-live="polite"></div><button id="bottle-more" hidden>再捞几封</button></section>
 </dialog>
 <script src="bottle.js"></script>
+<dialog id="collection" aria-labelledby="collection-title">
+  <div class="book-nav"><button class="home" aria-label="返回地球">Between Places</button>
+    <div><button data-go="open-places">足迹</button><button data-go="journey-toggle">行程</button><button data-go="open-passport">护照</button><button aria-current="page">游记</button><button data-go="open-bottle">漂流瓶</button></div>
+    <button class="exit" aria-label="关闭藏书室">×</button>
+  </div>
+  <div class="book-heading"><h2 id="collection-title">旅行藏书室</h2><span>The Travel Library</span></div>
+  <div class="rack"></div>
+  <button class="prev" aria-label="上一册">‹</button><button class="next" aria-label="下一册">›</button>
+  <div class="pages"></div>
+  <div class="announcement" aria-live="polite"></div>
+</dialog>
+<script src="library/covers.js"></script>
+<script src="library/stage.js"></script>
 </body>
 </html>

@@ -147,7 +147,7 @@ get("explore").onclick = () => {
 for (const trigger of document.querySelectorAll("[data-section]")) {
   trigger.onclick = () => {
     const section = trigger.dataset.section;
-    if (section === "游记") return location.assign("library.html");
+    if (section === "游记") return location.assign("#library");
     get("section-name").textContent = section;
     const entries = get("entries");
     entries.replaceChildren();
@@ -205,7 +205,7 @@ function startGlobe() {
     draw();
     if (!reducedMotion.matches) {
       setInterval(() => {
-        if (document.hidden || camera.zoom > 5) return;
+        if (document.hidden || libraryProgress > 0 || camera.zoom > 5) return;
         clouds.rotation.y += .00032;
         renderer.render(scene,camera);
       }, 80);
@@ -230,6 +230,22 @@ function startGlobe() {
   earth.quaternion.copy(aim(home));
   let distance = 4.05;
   let frame;
+  // The library uses a second projection of the same scene. Preserve the
+  // visitor's zoom, orientation and selected city when returning to the atlas.
+  const bookCamera = camera.clone();
+  let libraryProgress = 0, projectionFrame;
+  window.addEventListener("library-view", event => {
+    cancelAnimationFrame(projectionFrame);
+    const from = libraryProgress, to = event.detail ? 1 : 0;
+    const start = performance.now();
+    function step(now) {
+      const t = reducedMotion.matches ? 1 : Math.min(1, Math.max(0,(now-start)/900));
+      libraryProgress = from + (to-from)*t*t*(3-2*t);
+      draw();
+      if(t < 1) projectionFrame=requestAnimationFrame(step);
+    }
+    step(start);
+  });
   const projected = new T.Vector3();
   for (const place of records) {
     place.vector = point(place.position);
@@ -257,6 +273,17 @@ function startGlobe() {
     clouds.material.opacity = .48 * Math.max(0, 1 - camera.zoom / 6);
     camera.position.z = distance;
     camera.updateMatrixWorld();
+    if (libraryProgress && camera.view) {
+      const {fullWidth:w,fullHeight:h,offsetX,offsetY}=camera.view;
+      const diameter = Math.min(h*1.65,Math.max(w*.79,h*.96));
+      const target = diameter/h*Math.sqrt(distance*distance-1)*Math.tan(radians(camera.fov/2));
+      const mix = (a,b)=>T.MathUtils.lerp(a,b,libraryProgress);
+      bookCamera.copy(camera);
+      bookCamera.zoom = Math.exp(mix(Math.log(camera.zoom),Math.log(target)));
+      bookCamera.setViewOffset(w,h,mix(offsetX,0),mix(offsetY,.473*h-diameter/2),w,h);
+      renderer.render(scene,bookCamera);
+      return;
+    }
     renderer.render(scene, camera);
     timeline?.project();
     const width = root.clientWidth, height = root.clientHeight;

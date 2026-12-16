@@ -1,0 +1,122 @@
+const bookCovers = [
+  {
+    "id": "Japan",
+    "en": "Japan",
+    "cn": "日本",
+    "native": "にほん",
+    "src": "library/bindings/Japan.webp",
+    "alt": "河口湖与富士山",
+    "author": "Marion & Christoph Aistleitner",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Fuji_Kawaguchi_357.JPG"
+  },
+  {
+    "id": "Russia",
+    "en": "Russia",
+    "cn": "俄罗斯",
+    "native": "Россия",
+    "src": "library/bindings/Russia.webp",
+    "alt": "海参崴 · 俄罗斯岛大桥",
+    "author": "Баяков Алексей Александрович",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:%22Russian_bridge%22_in_Vladivostok.jpg"
+  },
+  {
+    "id": "Thailand",
+    "en": "Thailand",
+    "cn": "泰国",
+    "native": "ประเทศไทย",
+    "src": "library/bindings/Thailand.webp",
+    "alt": "曼谷 · 郑王庙",
+    "author": "Jean pierre Grosset",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Wat_Arun_2020.jpg"
+  },
+  {
+    "id": "China",
+    "en": "China",
+    "cn": "中国",
+    "native": "中国",
+    "src": "library/bindings/China.webp",
+    "alt": "北京 · 天坛祈年殿",
+    "author": "Shujianyang",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_20160323_01.jpg"
+  },
+  {
+    "id": "North-Korea",
+    "en": "North Korea",
+    "cn": "朝鲜",
+    "native": "조선",
+    "src": "library/bindings/North-Korea.webp",
+    "alt": "平壤 · 凯旋门",
+    "author": "Clay Gilliland",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Arch_of_Triumph_%2811360607534%29.jpg"
+  },
+  {
+    "id": "Vietnam",
+    "en": "Vietnam",
+    "cn": "越南",
+    "native": "Việt Nam",
+    "src": "library/bindings/Vietnam.webp",
+    "alt": "下龙湾",
+    "author": "Taewangkorea",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ha_Long_Bay_in_2019.jpg"
+  },
+  {
+    "id": "South-Korea",
+    "en": "South Korea",
+    "cn": "韩国",
+    "native": "대한민국",
+    "src": "library/bindings/South-Korea.webp",
+    "alt": "首尔 · 光化门",
+    "author": "서울관광 아카이브",
+    "license": "KOGL Type 1",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "source": "https://commons.wikimedia.org/wiki/File:%EA%B4%91%ED%99%94%EB%AC%B8_%EC%9B%94%EB%8C%80.jpg"
+  },
+  {
+    "id": "Malaysia",
+    "en": "Malaysia",
+    "cn": "马来西亚",
+    "native": "Malaysia",
+    "src": "library/bindings/Malaysia.webp",
+    "alt": "吉隆坡 · 双子塔",
+    "author": "James Kerwin from Tbilisi",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Twins_SE_Asia_2019_%2849171985716%29_%28cropped%29_2.jpg"
+  },
+  {
+    "id": "Singapore",
+    "en": "Singapore",
+    "cn": "新加坡",
+    "native": "Singapura",
+    "src": "library/bindings/Singapore.webp",
+    "alt": "新加坡 · 滨海湾",
+    "author": "Ivan Bandura",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands_at_twilight_%286810544192%29.jpg"
+  },
+  {
+    "id": "United-Arab-Emirates",
+    "en": "United Arab Emirates",
+    "cn": "阿联酋",
+    "native": "الإمارات العربية المتحدة",
+    "src": "library/bindings/United-Arab-Emirates.webp",
+    "alt": "阿布扎比 · 酋长皇宫",
+    "author": "Chris Down",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Emirates_Palace.jpg"
+  }
+];

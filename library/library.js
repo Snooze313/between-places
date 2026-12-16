@@ -27,30 +27,20 @@ function photo(key,large=false,pos=50){
     ? `srcset="${src} 800w, library/${key}-1600.webp 1600w, library/${key}-full.webp ${({新义州:2592,湄南河:3227,河内:2048,首尔:3232})[key]||3600}w" sizes="(max-width: 960px) 1250px, 100vw"` : "";
   return `<img alt="${info.alt}" src="${src}" ${sizes} style="object-position:50% ${pos}%" ${large?'fetchpriority="high"':'loading="lazy"'}>`;
 }
-function credit(key){
-  const f = libraryPhotos[key] || cityProfiles[key].photo;
+function credit(key,override){
+  const f = override || libraryPhotos[key] || cityProfiles[key].photo;
   return `<a href="${f.source}" target="_blank" rel="noopener">${f.alt} · ${f.author} ↗</a>　<a href="${f.licenseUrl}" target="_blank" rel="noopener">${f.license}</a>`;
-}
-function story(city){
-  const [slug,title]=stories[city];
-  return `<a class="story" href="journal/${slug}.html">${city} · ${title}　↗</a>`;
 }
 function title(v){
   return `<strong>${v.en}</strong><span>${v.cn}${v.native===v.cn?'':'　/　<bdi>'+v.native+'</bdi>'}</span>`;
 }
-function shelf(){
-  return `<section class="shelf"><small>TRAVEL LIBRARY</small><h1>旅行藏书室</h1>
-    <div class="stories">${Object.keys(stories).map(story).join('')}</div>
-    <div class="books">${volumes.map((v,i)=>`<a class="book" href="#${v.id}">
-    ${photo(v.cover)}<small>VOL. ${String(i+1).padStart(2,'0')}</small>
-    <div>${title(v)}</div></a>`).join('')}</div></section>`;
-}
 function volume(v){
   const single=v.cities.length===1;
-  return `<section class="hero">${photo(v.cover,true,v.pos)}
-    <div><a href="#shelf">‹　旅行藏书室</a><h1>${title(v)}</h1>
+  const landmark=["中国","朝鲜"].includes(v.cn)?bookCovers.find(c=>c.cn===v.cn):null;
+  return `<section class="hero">${landmark?`<img src="library/bindings/${v.id}-wide.webp" alt="${landmark.alt}" style="object-position:${v.cn==='朝鲜'?39:50}% 35%">`:photo(v.cover,true,v.pos)}
+    <div><a href="./#library/${v.id}">‹　旅行藏书室</a><h1>${title(v)}</h1>
     <p>${v.years}　·　${v.cities.length} 座城市</p></div>
-    <aside>${credit(v.cover)}</aside></section>
+    <aside>${credit(v.cover,landmark)}</aside></section>
     <section class="cities"><h2>城市</h2><div class="grid">
     ${v.cities.map(({city,dates})=>`<a class="card ${single?'single':''}" href="${stories[city]?'journal/'+stories[city][0]+'.html':'#'+v.id+'/'+city}">
     ${single?'':photo(city)}<div><b>${city}</b><span>${cityProfiles[city].name}</span>
@@ -67,10 +57,11 @@ function cityPage(v,place){
 function renderLibrary(){
   const [id,encoded]=location.hash.slice(1).split('/');
   const v=volumes.find(item=>item.id===id);
-  const place=v?.cities.find(p=>encodeURIComponent(p.city)===encoded);
+  if(!v)return location.replace("./#library");
+  const place=v.cities.find(p=>encodeURIComponent(p.city)===encoded);
   document.title=(place?.city||v?.cn||'旅行藏书室')+' · Between Places';
-  main.innerHTML=(!v?shelf():place?cityPage(v,place):volume(v))+
-    `<details><summary>摄影来源与许可</summary><p>照片按版面裁切、压缩，沿用原图许可。</p>${[...new Set([...volumes.map(x=>x.cover),...records.map(x=>x.city)])].map(key=>'<p>'+credit(key)+'</p>').join('')}</details>`;
+  main.innerHTML=(place?cityPage(v,place):volume(v))+
+    `<details><summary>摄影来源与许可</summary><p>照片按版面裁切、压缩，沿用原图许可。</p>${bookCovers.map(c=>'<p>封面 · '+credit(null,c)+'</p>').join('')}${[...new Set([...volumes.map(x=>x.cover),...records.map(x=>x.city)])].map(key=>'<p>'+credit(key)+'</p>').join('')}</details>`;
   window.scrollTo(0,0);
   main.focus({preventScroll:true});
 }
