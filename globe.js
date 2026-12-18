@@ -18,7 +18,7 @@ function add(parent, tag, text, className) {
   return node;
 }
 
-function selectPlace(place, center = false) {
+function selectPlace(place, center = false, random = false) {
   if (!get("log").hidden) get("exit-log").click();
   timeline?.close();
   const previous = selected;
@@ -39,6 +39,13 @@ function selectPlace(place, center = false) {
   details.scrollTop = 0;
   add(details, "small", regionFlags[place.region] + "  " + place.region + (place.base ? "　✦ BASE" : ""));
   add(details, "h2", place.city);
+  if(random){
+    const weather=add(details,"div","正在读取当地天气…","city-weather");
+    weather.setAttribute("role","status");
+    showCityWeather(place,weather);
+    const again=add(details,"button","再投一次","random-again");
+    again.onclick=rollCity;
+  }
   const profile = cityProfiles[place.city];
   if (profile) {
     const heading = add(details, "div", "", "city-profile");
@@ -111,9 +118,114 @@ function selectPlace(place, center = false) {
   }
   if (!reducedMotion.matches) details.animate([
     {opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"translateY(0)"}
-  ],{duration:320,easing:"ease-out"});
-  if (center) focusGlobe(place);
+  ],{duration:320,delay:random?510:0,fill:"backwards",easing:"ease-out"});
+  if (center) focusGlobe(place,random);
   repaint();
+}
+
+let lastRandomCity;
+let rolling = false;
+const dartButton = get("random-city");
+dartButton.onclick = rollCity;
+
+async function rollCity(){
+  if(rolling)return;
+  const candidates=records.filter(place=>place!==lastRandomCity && cityProfiles[place.city] &&
+    place.dates.some(date=>!/中转|出发|返回|机场返程|经停/.test(date)));
+  if(!candidates.length)return;
+  rolling=true;
+  const place=candidates[Math.floor(Math.random()*candidates.length)];
+  lastRandomCity=place;
+  try{
+    if(!reducedMotion.matches && typeof worldBoundaries!=="undefined"){
+      await throwDart(place);
+    }else{
+      selectPlace(place,true,true);
+    }
+    details.querySelector(".random-again")?.focus({preventScroll:true});
+  }finally{rolling=false}
+}
+
+async function throwDart(place){
+  const scene=add(document.body,"div","","dart-scene");
+  scene.setAttribute("aria-hidden","true");
+  const board=add(scene,"div","","dart-board");
+  const map=add(board,"canvas","","dart-map");
+  map.width=1600;
+  map.height=800;
+  const ctx=map.getContext("2d");
+  const project=([lng,lat])=>[(lng+180)/360,(90-lat)/180];
+  const point=coord=>{
+    const [x,y]=project(coord);
+    return [x*map.width,y*map.height];
+  };
+  ctx.strokeStyle="#98bccc28";
+  for(let i=1;i<12;i++){
+    ctx.beginPath();ctx.moveTo(i*map.width/12,0);ctx.lineTo(i*map.width/12,map.height);ctx.stroke();
+  }
+  for(let i=1;i<6;i++){
+    ctx.beginPath();ctx.moveTo(0,i*map.height/6);ctx.lineTo(map.width,i*map.height/6);ctx.stroke();
+  }
+  ctx.fillStyle="#315962";ctx.strokeStyle="#86ada793";
+  for(const {geometry} of worldBoundaries.features){
+    const polygons=geometry.type==="Polygon"?[geometry.coordinates]:geometry.coordinates;
+    for(const polygon of polygons){
+      ctx.beginPath();
+      for(const ring of polygon){
+        ring.forEach((coord,i)=>i?ctx.lineTo(...point(coord)):ctx.moveTo(...point(coord)));
+        ctx.closePath();
+      }
+      ctx.fill("evenodd");ctx.stroke();
+    }
+  }
+  const [lat,lng]=place.position;
+  const [x,y]=project([lng,lat]);
+  const landing=add(board,"div","","dart-landing");
+  Object.assign(landing.style,{left:x*100+"%",top:y*100+"%"});
+  const dart=add(landing,"div","","dart-projectile");
+  const title=add(landing,"span",place.city,"dart-label");
+  title.hidden=true;
+  board.style.transformOrigin=x*100+"% "+y*100+"%";
+  const play=(node,frames,options)=>node.animate(frames,{fill:"both",...options}).finished;
+  try{
+    await play(board,[{opacity:0,transform:"scale(.91) rotateX(11deg)"},{opacity:1,transform:"none"}],{duration:380,easing:"cubic-bezier(.16,1,.3,1)"});
+    await play(dart,[
+      {opacity:0,transform:"translate(36vw,42vh) rotate(74deg) scale(5.8)",filter:"blur(6px)"},
+      {opacity:1,transform:"translate(15vw,4vh) rotate(39deg) scale(2.4)",offset:.48},
+      {opacity:1,transform:"rotate(22deg) scale(1)",filter:"blur(0)"}
+    ],{duration:570,easing:"cubic-bezier(.22,.57,.63,1)"});
+    landing.classList.add("struck");
+    title.hidden=false;
+    await play(dart,[{transform:"rotate(22deg)"},{transform:"rotate(13deg)"},{transform:"rotate(25deg)"},{transform:"rotate(22deg)"}],{duration:240});
+    selectPlace(place,true,true);
+    board.animate([{transform:"scale(1)"},{transform:"scale(2.1)"}],
+      {duration:700,fill:"forwards",easing:"cubic-bezier(.4,0,.25,1)"});
+    await play(scene,[{opacity:1},{opacity:0}],{duration:700,easing:"ease-in-out"});
+  }finally{scene.remove()}
+}
+
+async function showCityWeather(place,node){
+  const [latitude,longitude]=place.position;
+  const query=new URLSearchParams({latitude,longitude,timezone:"auto",
+    current:"temperature_2m,weather_code",daily:"temperature_2m_min,temperature_2m_max",forecast_days:1});
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),6500);
+  try{
+    const response=await fetch("https://api.open-meteo.com/v1/forecast?"+query,{signal:controller.signal});
+    if(!response.ok)throw Error();
+    const {current,daily}=await response.json();
+    const {temperature_2m:temp,weather_code:code,time}=current;
+    if(!Number.isFinite(temp))throw Error();
+    const condition=code===0?"晴":code<=2?"少云":code===3?"阴":code<=48?"雾":
+      code<=57?"毛毛雨":code<=67?"雨":code<=77?"雪":code<=82?"阵雨":code<=86?"阵雪":"雷雨";
+    const low=daily?.temperature_2m_min?.[0],high=daily?.temperature_2m_max?.[0];
+    node.textContent=condition+" · "+Math.round(temp)+"°C";
+    if(Number.isFinite(low)&&Number.isFinite(high))
+      add(node,"small","今日 "+Math.round(low)+"–"+Math.round(high)+"°C · 当地 "+time.slice(11,16));
+    const link=add(node,"a","Open-Meteo");
+    link.href="https://open-meteo.com/";link.target="_blank";link.rel="noopener noreferrer";
+  }catch{node.textContent="当地天气暂时无法获取。"}
+  finally{clearTimeout(timeout)}
 }
 
 function showPlaces() {
@@ -374,7 +486,7 @@ function startGlobe() {
     };
     frame = requestAnimationFrame(tick);
   }
-  focusGlobe = place => moveTo(place.position,Math.max(camera.zoom,2.5));
+  focusGlobe = (place, random) => moveTo(place.position,random?2.5:Math.max(camera.zoom,2.5));
   const canvas = renderer.domElement;
   const ray = new T.Raycaster();
   const sphere = new T.Sphere(new T.Vector3(), 1);
